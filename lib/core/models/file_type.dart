@@ -1,0 +1,1 @@
+enum FileType { pdf, image }
