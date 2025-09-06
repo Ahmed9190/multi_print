@@ -32,6 +32,13 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_BUILD=${FLUTT
 # Disable Windows macros that collide with C++ standard library functions.
 target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")
 
+# Add preprocessor definitions to prevent Windows header conflicts
+target_compile_definitions(${BINARY_NAME} PRIVATE "WIN32_LEAN_AND_MEAN")
+target_compile_definitions(${BINARY_NAME} PRIVATE "_WINSOCK_DEPRECATED_NO_WARNINGS")
+
+# Disable specific warnings
+target_compile_options(${BINARY_NAME} PRIVATE /wd4244)  # Disable conversion warning
+
 # Add dependency libraries and include directories. Add any application-specific
 # dependencies here.
 target_link_libraries(${BINARY_NAME} PRIVATE flutter flutter_wrapper_app)

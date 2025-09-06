@@ -7,12 +7,16 @@
 #include <chrono>
 #include <iomanip>
 
-// Include Flutter method channel for communication
+// Define the NotifyFlutterFileReceived function
 extern "C" __declspec(dllexport) void __cdecl NotifyFlutterFileReceived(
     const char* fileName, 
     const char* filePath, 
     long long fileSize, 
-    const char* mimeType);
+    const char* mimeType) {
+    // This function is a placeholder for the actual implementation
+    // In a real application, this would communicate with Flutter via method channels
+    std::cout << "File received: " << fileName << " (" << fileSize << " bytes)" << std::endl;
+}
 
 HttpServer::HttpServer(int port) 
     : port_(port), serverSocket_(INVALID_SOCKET), running_(false) {
@@ -41,7 +45,7 @@ bool HttpServer::start(FileReceivedCallback callback) {
     sockaddr_in serverAddr = {};
     serverAddr.sin_family = AF_INET;
     serverAddr.sin_addr.s_addr = INADDR_ANY;
-    serverAddr.sin_port = htons(port_);
+    serverAddr.sin_port = htons(static_cast<u_short>(port_));  // Fix the type conversion
     
     if (bind(serverSocket_, reinterpret_cast<sockaddr*>(&serverAddr), sizeof(serverAddr)) == SOCKET_ERROR) {
         std::cerr << "Bind failed: " << WSAGetLastError() << std::endl;

@@ -2,7 +2,6 @@
 #define WINDOWS_PRINTER_H_
 
 #include <windows.h>
-#include <winspool.h>
 #include <string>
 #include <vector>
 #include <map>
@@ -43,14 +42,8 @@ private:
     // Resolve printer name from IP
     std::string resolvePrinterName(const std::string& printerIP);
     
-    // Ping printer to check reachability
-    bool pingPrinter(const std::string& printerIP, int timeoutMs);
-    
     // Validate IP address format
     bool isValidIpAddress(const std::string& ip);
-    
-    // Get local IP addresses
-    std::vector<std::string> getLocalIpAddresses();
 };
 
 // Exported functions for Flutter method channel
